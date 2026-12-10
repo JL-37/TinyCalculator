@@ -2,13 +2,13 @@
 using System.Diagnostics.CodeAnalysis;
 
 Console.WriteLine("== Tiny Calculator ==");
-int a, b;
+double a, b;
 while (true)
 {
 
     Console.Write("Linker Operand: ");
 
-    if (int.TryParse(WriteWithColor(ConsoleColor.Green), out a) == false)
+    if (double.TryParse(WriteWithColor(ConsoleColor.Green), out a) == false)
     {
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine("Das ist eine ungültige Zahl!");
@@ -34,8 +34,25 @@ while(true) {
         break;
     }
 }
+while (true)
+{
+    Console.Write("Recher Operand: ");
+    if (double.TryParse(WriteWithColor(ConsoleColor.Green), out b) == false)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Das ist eine ungültige Zahl!");
+        Console.ResetColor();
+        ;
+    }
+    else
+    {
+        break;
+    }
+}
     Console.WriteLine($"{a} + {b} = {a + b}");
-
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
 string WriteWithColor(ConsoleColor color)
 {
     Console.ForegroundColor = color;
